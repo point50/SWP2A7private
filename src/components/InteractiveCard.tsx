@@ -5,7 +5,7 @@ import React from "react";
 export default function InteractiveCard ({children, contentName} : 
     {children : React.ReactNode, contentName : string}) {
     function onCardSelected () {
-        alert("Selected " + contentName);
+        //alert("Selected " + contentName);
     }
 
     function mouseClassMouseAction (event: React.SyntheticEvent) {
@@ -23,7 +23,7 @@ export default function InteractiveCard ({children, contentName} :
     }
 
     return (
-        <div className="w-1/5 h-[300px] rounded-lg shadow-lg bg-white"
+        <div className="h-[300px] rounded-lg shadow-lg bg-white"
         onClick={() => onCardSelected()}
         onMouseOver={(e) => mouseClassMouseAction(e)}
         onMouseOut={(e) => mouseClassMouseAction(e)}>

@@ -15,6 +15,7 @@ export default function TopMenu () {
             </div>
 
             <TopMenuItem title="Booking" pageRef="/booking" />
+            <TopMenuItem title="Select Venue" pageRef="/venue" />
 
         </div>
     );

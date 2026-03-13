@@ -1,10 +1,18 @@
 'use client';
 import { useReducer } from "react";
 import Card from "./Card";
+import Link from "next/link";
 
+//venue
+const venues = [
+  { vid: "001", venueName: "The Bloom Pavilion", imgSrc: "/img/bloom.jpg" },
+  { vid: "002", venueName: "Spark Space", imgSrc: "/img/sparkspace.jpg" },
+  { vid: "003", venueName: "The Grand Table", imgSrc: "/img/grandtable.jpg" }
+];
+
+//rating
 const rating = new Map<string, number>();
 
-// Add entries
 rating.set("The Bloom Pavilion", 0);
 rating.set("Spark Space", 0);
 rating.set("The Grand Table", 0);
@@ -35,9 +43,11 @@ export default function CardPanel() {
             className="p-5 bg-gray-300 ">
             <div
                 className="flex justify-between rounded-[10px] m-[10px]">
-                <Card venueName="The Bloom Pavilion" imgSrc="/img/bloom.jpg" setRating={(place: string, rate: number) => dispatchRating({ type: "rate", rate: rate, placeName: place })} />
-                <Card venueName="Spark Space" imgSrc="/img/sparkspace.jpg" setRating={(place: string, rate: number) => dispatchRating({ type: "rate", rate: rate, placeName: place })} />
-                <Card venueName="The Grand Table" imgSrc="/img/grandtable.jpg" setRating={(place: string, rate: number) => dispatchRating({ type: "rate", rate: rate, placeName: place })} />
+                {Array.from(venues).map((v) => (
+                    <Link href = {`/venue/${v.vid}`} className="w-1/5">
+                        <Card key = {v.vid} venueName={v.venueName} imgSrc={v.imgSrc} setRating={(place: string, rate: number) => dispatchRating({ type: "rate", rate: rate, placeName: place })} />
+                    </Link>
+                ))}
             </div>
             <div className="w-full text-xl font-medium"> Venue List with rating: {ratingList.size} </div>
             {Array.from(ratingList).map(([key, value]) => (
