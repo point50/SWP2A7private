@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-export default async function Page({ params }: { params: { vid: string } }) {
-  const { vid } = await params;
+export default async function Page({ params }: { params: Promise<{ vid: string }> }) {
+  const { vid } = (await params);
 
   const venuesDetails = new Map();
   venuesDetails.set("001", {venueName: "The Bloom Pavilion", imgSrc: "/img/bloom.jpg"})
